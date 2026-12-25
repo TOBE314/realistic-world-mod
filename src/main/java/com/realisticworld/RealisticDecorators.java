@@ -82,7 +82,6 @@ public class RealisticDecorators {
         world.setBlockState(base.add(0, height, 0), leaves, 2);
         world.setBlockState(base.add(1, height, 1), leaves, 2);
     }
-
     private static void buildMossyBoulder(World world, Random rand, BlockPos center) {
         center = world.getTopSolidOrLiquidBlock(center);
         if (center.getY() <= 63) return;
