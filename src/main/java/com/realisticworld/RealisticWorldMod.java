@@ -216,7 +216,9 @@ public class RealisticWorldMod {
         }
 
         @Override
-        public boolean generateStructures(Chunk chunkIn, int x, int z) { return false; }
+        public boolean generateStructures(Chunk chunkIn, int x, int z) {
+            return false;
+        }
 
         @Override
         public List<Biome.SpawnListEntry> getPossibleCreatures(EnumCreatureType creatureType, BlockPos pos) {
@@ -225,9 +227,12 @@ public class RealisticWorldMod {
 
         @Nullable
         @Override
-        public BlockPos getNearestStructurePos(World worldIn, String structureName, BlockPos position, boolean findUnexplored) { return null; }
+        public BlockPos getNearestStructurePos(World worldIn, String structureName, BlockPos position, boolean findUnexplored) {
+            return null;
+        }
 
         @Override
-        public void recreateStructures(Chunk chunkIn, int x, int z) {}
+        public void recreateStructures(Chunk chunkIn, int x, int z) {
+        }
 
         @Override
