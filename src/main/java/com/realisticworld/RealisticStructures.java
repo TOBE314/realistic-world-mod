@@ -9,6 +9,7 @@ import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.init.Biomes;
 import net.minecraft.init.Blocks;
+import net.minecraft.item.EnumDyeColor;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.util.EnumFacing;
@@ -270,6 +271,7 @@ public class RealisticStructures {
         priest.setPosition(base.getX() + 0.5, base.getY() + 1.0, base.getZ() + 1.5);
         world.spawnEntity(priest);
     }
+
     // Кузница с лавовым горном и наковальней
     private static void buildBlacksmith(World world, Random rand, BlockPos base) {
         prepareFoundation(world, base, 4, 3, 7, Blocks.COBBLESTONE.getDefaultState());
@@ -428,6 +430,7 @@ public class RealisticStructures {
         villager.setPosition(base.getX() + 0.5, base.getY() + 1.0, base.getZ() + 0.5);
         world.spawnEntity(villager);
     }
+
     // Ветряная мельница с 4 лопастями
     private static void buildWindmill(World world, Random rand, BlockPos base) {
         prepareFoundation(world, base, 4, 4, 15, Blocks.COBBLESTONE.getDefaultState());
@@ -535,7 +538,7 @@ public class RealisticStructures {
 
         EnumDyeColor[] tentColors = {EnumDyeColor.BLUE, EnumDyeColor.RED, EnumDyeColor.GREEN, EnumDyeColor.ORANGE, EnumDyeColor.CYAN};
         EnumDyeColor mainColor = tentColors[rand.nextInt(tentColors.length)];
-        IBlockState colorWool = Blocks.WOOL.getDefaultState().withProperty(BlockWool.COLOR, mainColor);
+        IBlockState colorWool = Blocks.WOOL.getDefaultState().withProperty(BlockColored.COLOR, mainColor);
         IBlockState whiteWool = Blocks.WOOL.getDefaultState();
         IBlockState fence = Blocks.OAK_FENCE.getDefaultState();
 
@@ -603,15 +606,18 @@ public class RealisticStructures {
             world.setBlockState(stablePos, fence, 2);
             world.setBlockState(stablePos.up(), fence, 2);
             world.setBlockState(stablePos.up(2), Blocks.TORCH.getDefaultState(), 2);
-world.setBlockState(stablePos.add(-1, 0, 1), Blocks.HAY_BLOCK.getDefaultState(), 2);
-world.setBlockState(stablePos.add(0, 0, 2), Blocks.CAULDRON.getDefaultState().withProperty(BlockCauldron.LEVEL, 3), 2);
-EntityDonkey donkey = new EntityDonkey(world);
-donkey.setPosition(stablePos.getX() - 1.5, stablePos.getY() + 1.0, stablePos.getZ() - 0.5);
-world.spawnEntity(donkey);
+            world.setBlockState(stablePos.add(-1, 0, 1), Blocks.HAY_BLOCK.getDefaultState(), 2);
+            world.setBlockState(stablePos.add(0, 0, 2), Blocks.CAULDRON.getDefaultState().withProperty(BlockCauldron.LEVEL, 3), 2);
+
+            EntityDonkey donkey = new EntityDonkey(world);
+            donkey.setPosition(stablePos.getX() - 1.5, stablePos.getY() + 1.0, stablePos.getZ() - 0.5);
+            world.spawnEntity(donkey);
+        }
+
+        // Житель-скиталец
+        EntityVillager wanderer = new EntityVillager(world, 1);
+        wanderer.setPosition(base.getX() + 0.5, base.getY() + 0.5, base.getZ() - 2.5);
+        world.spawnEntity(wanderer);
+    }
 }
-// Житель-скиталец
-EntityVillager wanderer = new EntityVillager(world, 1);
-wanderer.setPosition(base.getX() + 0.5, base.getY() + 0.5, base.getZ() - 2.5);
-world.spawnEntity(wanderer);
-}
-}
+
