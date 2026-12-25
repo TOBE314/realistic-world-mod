@@ -3,11 +3,13 @@ buildscript {
         mavenCentral()
         maven {
             name = "forge"
-            url = "https://minecraftforge.net"
+            url = "https://maven.minecraftforge.net"
         }
     }
     dependencies {
-        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+        classpath("com.anatawa12.forge:ForgeGradle:2.3-1.0.+") {
+            changing = true
+        }
     }
 }
 
@@ -32,7 +34,7 @@ repositories {
     mavenCentral()
     maven {
         name = "forge"
-        url = "https://minecraftforge.net"
+        url = "https://maven.minecraftforge.net"
     }
 }
 
