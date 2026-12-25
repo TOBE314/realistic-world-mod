@@ -118,7 +118,6 @@ public class RealisticWorldMod {
                     double continent = continentNoise.fbm(worldX, worldZ, 4, 0.0006, 0.5);
                     double temp = tempNoise.fbm(worldX, worldZ, 3, 0.0005, 0.5);
                     double humidity = humidityNoise.fbm(worldX, worldZ, 3, 0.0005, 0.5);
-
                     double baseHeight;
                     if (continent < -0.15) {
                         baseHeight = SEA_LEVEL + (continent + 0.15) * 38.0;
@@ -204,6 +203,7 @@ public class RealisticWorldMod {
                 return CustomBiomeType.MEADOW_PLAINS;
             }
         }
+
         private void fillBlocks(ChunkPrimer primer, int[][] heightMap, boolean[][] isRiverMap, CustomBiomeType[][] biomeMap) {
             IBlockState stone = Blocks.STONE.getDefaultState();
             IBlockState water = Blocks.WATER.getDefaultState();
@@ -223,7 +223,6 @@ public class RealisticWorldMod {
                     CustomBiomeType bType = biomeMap[x][z];
 
                     primer.setBlockState(x, 0, z, bedrock);
-
                     for (int y = 1; y <= h; y++) {
                         if (y == h) {
                             if (isRiverMap[x][z]) {
