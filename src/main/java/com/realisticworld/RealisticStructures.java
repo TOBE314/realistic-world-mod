@@ -117,7 +117,6 @@ public class RealisticStructures {
                     boolean isEdgeX = Math.abs(dx) == 2;
                     boolean isEdgeZ = Math.abs(dz) == 2;
                     if (!isEdgeX && !isEdgeZ) continue;
-
                     if (ruined && rand.nextInt(4) == 0) continue;
 
                     BlockPos p = base.add(dx, y, dz);
