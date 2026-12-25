@@ -92,7 +92,6 @@ public class RealisticStructures {
         }
         world.setBlockState(pos.add(0, 2, 0), Blocks.GLOWSTONE.getDefaultState(), 2);
     }
-
     private static void buildCottage114(World world, Random rand, BlockPos base, boolean ruined) {
         for (int dx = -3; dx <= 3; dx++) {
             for (int dz = -3; dz <= 3; dz++) {
@@ -194,3 +193,11 @@ public class RealisticStructures {
         for (int i = 0; i <= steps; i++) {
             double t = steps == 0 ? 0 : (double) i / steps;
             int px = (int) Math.round(from.getX() + (to.getX() - from.getX()) * t);
+            int pz = (int) Math.round(from.getZ() + (to.getZ() - from.getZ()) * t);
+            BlockPos ground = world.getTopSolidOrLiquidBlock(new BlockPos(px, 0, pz)).down();
+            if (ground.getY() >= 63 && world.getBlockState(ground).getBlock() == Blocks.GRASS) {
+                world.setBlockState(ground, pathBlock, 2);
+            }
+        }
+    }
+}
